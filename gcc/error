@@ -1,0 +1,134 @@
+In file included from config/mips/elf64.h:38,
+                 from config/mips/elfl64.h:26,
+                 from config/mips/elf5900.h:46,
+                 from tm.h:3,
+                 from config/i386/xm-i386.h:43,
+                 from config.h:4,
+                 from ./cexp.y:28:
+config/mips/mips.h:189: parse error before `compute_frame_size'
+config/mips/mips.h:189: warning: data definition has no type or storage class
+config/mips/mips.h:212: parse error before `mips_debugger_offset'
+config/mips/mips.h:212: warning: data definition has no type or storage class
+./cexp.y:86: parse error before `parse_c_expression'
+./cexp.y:86: warning: data definition has no type or storage class
+./cexp.y:90: parse error before `expression_value'
+./cexp.y:90: warning: data definition has no type or storage class
+./cexp.y:171: parse error before `parse_escape'
+./cexp.y:171: parse error before `__int64'
+./cexp.y:171: warning: data definition has no type or storage class
+./cexp.y:179: parse error before `left_shift'
+./cexp.y:179: warning: data definition has no type or storage class
+./cexp.y:180: parse error before `right_shift'
+./cexp.y:180: warning: data definition has no type or storage class
+./cexp.y:189: parse error before `__int64'
+./cexp.y:189: warning: no semicolon at end of struct or union
+./cexp.y:189: warning: no semicolon at end of struct or union
+./cexp.y:189: parse error before `}'
+./cexp.y:189: warning: data definition has no type or storage class
+./cexp.y:192: parse error before `}'
+./cexp.y:192: warning: data definition has no type or storage class
+/usr/packages/bison-1.28/share/bison.simple:138: parse error before `yylval'
+/usr/packages/bison-1.28/share/bison.simple:138: warning: data definition has no type or storage class
+/usr/packages/bison-1.28/share/bison.simple: In function `yyparse':
+/usr/packages/bison-1.28/share/bison.simple:253: syntax error before `*'
+/usr/packages/bison-1.28/share/bison.simple:258: `YYSTYPE' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:258: (Each undeclared identifier is reported only once
+/usr/packages/bison-1.28/share/bison.simple:258: for each function it appears in.)
+/usr/packages/bison-1.28/share/bison.simple:258: parse error before `yyvsa'
+/usr/packages/bison-1.28/share/bison.simple:261: `yyvs' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:261: `yyvsa' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:273: parse error before `int'
+/usr/packages/bison-1.28/share/bison.simple:307: `yyvsp' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:319: `yystacksize' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:323: `yyvs1' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:324: parse error before `short'
+/usr/packages/bison-1.28/share/bison.simple:359: `yyfree_stacks' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:376: `yyss1' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:377: `size' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:378: parse error before `)'
+/usr/packages/bison-1.28/share/bison.simple:522: `yylen' undeclared (first use in this function)
+/usr/packages/bison-1.28/share/bison.simple:524: `yyval' undeclared (first use in this function)
+./cexp.y:276: parse error before `__int64'
+./cexp.y:293: parse error before `__int64'
+./cexp.y:306: parse error before `__int64'
+./cexp.y:343: parse error before `__int64'
+./cexp.y:350: parse error before `__int64'
+./cexp.y:357: parse error before `__int64'
+./cexp.y:364: parse error before `__int64'
+./cexp.y:396: request for member `integer' in something not a structure or union
+./cexp.y:398: request for member `integer' in something not a structure or union
+./cexp.y: In function `parse_number':
+./cexp.y:447: syntax error before `n'
+./cexp.y:454: request for member `integer' in something not a structure or union
+./cexp.y:465: `max_over_base' undeclared (first use in this function)
+./cexp.y:465: parse error before `__int64'
+./cexp.y:487: request for member `integer' in something not a structure or union
+./cexp.y:489: request for member `integer' in something not a structure or union
+./cexp.y:511: `nd' undeclared (first use in this function)
+./cexp.y:511: `n' undeclared (first use in this function)
+./cexp.y:523: `__int64' undeclared (first use in this function)
+./cexp.y:523: parse error before `n'
+./cexp.y:527: request for member `integer' in something not a structure or union
+./cexp.y:531: request for member `integer' in something not a structure or union
+./cexp.y: In function `yylex':
+./cexp.y:564: `__int64' undeclared (first use in this function)
+./cexp.y:564: parse error before `mask'
+./cexp.y:600: `mask' undeclared (first use in this function)
+./cexp.y:600: parse error before `0'
+./cexp.y:600: parse error before `0'
+./cexp.y:607: parse error before `0'
+./cexp.y:607: parse error before `0'
+./cexp.y:614: parse error before `0'
+./cexp.y:614: parse error before `0'
+./cexp.y:626: request for member `name' in something not a structure or union
+./cexp.y:627: request for member `name' in something not a structure or union
+./cexp.y:635: syntax error before `result'
+./cexp.y:689: `result' undeclared (first use in this function)
+./cexp.y:745: request for member `integer' in something not a structure or union
+./cexp.y:749: request for member `integer' in something not a structure or union
+./cexp.y:750: parse error before `__int64'
+./cexp.y:759: request for member `integer' in something not a structure or union
+./cexp.y:764: request for member `integer' in something not a structure or union
+./cexp.y:801: parse error before `0'
+./cexp.y:801: parse error before `0'
+./cexp.y:813: request for member `name' in something not a structure or union
+./cexp.y:814: request for member `name' in something not a structure or union
+./cexp.y:858: request for member `name' in something not a structure or union
+./cexp.y:859: request for member `name' in something not a structure or union
+./cexp.y: At top level:
+./cexp.y:882: parse error before `parse_escape'
+./cexp.y: In function `parse_escape':
+./cexp.y:884: parse error before `__int64'
+./cexp.y:923: syntax error before `i'
+./cexp.y:929: `i' undeclared (first use in this function)
+./cexp.y:945: syntax error before `i'
+./cexp.y:961: `overflow' undeclared (first use in this function)
+./cexp.y: At top level:
+./cexp.y:996: parse error before `left_shift'
+./cexp.y: In function `left_shift':
+./cexp.y:998: parse error before `b'
+./cexp.y:998: declaration for parameter `__int64' but no such parameter
+./cexp.y:998: argument `b' doesn't match prototype
+./cexp.y:179: prototype declaration
+./cexp.y:998: number of arguments doesn't match prototype
+./cexp.y:179: prototype declaration
+./cexp.y:1006: parse error before `__int64'
+./cexp.y:1006: dereferencing pointer to incomplete type
+./cexp.y: At top level:
+./cexp.y:1010: parse error before `right_shift'
+./cexp.y: In function `right_shift':
+./cexp.y:1012: parse error before `b'
+./cexp.y:1012: declaration for parameter `__int64' but no such parameter
+./cexp.y:1012: argument `b' doesn't match prototype
+./cexp.y:180: prototype declaration
+./cexp.y:1012: number of arguments doesn't match prototype
+./cexp.y:180: prototype declaration
+./cexp.y:1015: dereferencing pointer to incomplete type
+./cexp.y:1015: dereferencing pointer to incomplete type
+./cexp.y:1016: dereferencing pointer to incomplete type
+./cexp.y:1017: dereferencing pointer to incomplete type
+./cexp.y:1019: parse error before `__int64'
+./cexp.y:1019: dereferencing pointer to incomplete type
+./cexp.y: At top level:
+./cexp.y:1033: parse error before `parse_c_expression'
+make: *** [cexp.o] Error 1

@@ -1,0 +1,124 @@
+typedef union {
+  bfd_vma integer;
+  char *name;
+  const char *cname;
+  struct wildcard_spec wildcard;
+  int token;
+  union etree_union *etree;
+  struct phdr_info
+    {
+      boolean filehdr;
+      boolean phdrs;
+      union etree_union *at;
+      union etree_union *flags;
+    } phdr;
+  struct lang_nocrossref *nocrossref;
+  struct lang_output_section_phdr_list *section_phdr;
+  struct bfd_elf_version_deps *deflist;
+  struct bfd_elf_version_expr *versyms;
+  struct bfd_elf_version_tree *versnode;
+} YYSTYPE;
+#define	INT	258
+#define	NAME	259
+#define	LNAME	260
+#define	PLUSEQ	261
+#define	MINUSEQ	262
+#define	MULTEQ	263
+#define	DIVEQ	264
+#define	LSHIFTEQ	265
+#define	RSHIFTEQ	266
+#define	ANDEQ	267
+#define	OREQ	268
+#define	OROR	269
+#define	ANDAND	270
+#define	EQ	271
+#define	NE	272
+#define	LE	273
+#define	GE	274
+#define	LSHIFT	275
+#define	RSHIFT	276
+#define	UNARY	277
+#define	END	278
+#define	ALIGN_K	279
+#define	BLOCK	280
+#define	BIND	281
+#define	QUAD	282
+#define	SQUAD	283
+#define	LONG	284
+#define	SHORT	285
+#define	BYTE	286
+#define	SECTIONS	287
+#define	PHDRS	288
+#define	SORT	289
+#define	SIZEOF_HEADERS	290
+#define	OUTPUT_FORMAT	291
+#define	FORCE_COMMON_ALLOCATION	292
+#define	OUTPUT_ARCH	293
+#define	INCLUDE	294
+#define	MEMORY	295
+#define	DEFSYMEND	296
+#define	NOLOAD	297
+#define	DSECT	298
+#define	COPY	299
+#define	INFO	300
+#define	OVERLAY	301
+#define	DEFINED	302
+#define	TARGET_K	303
+#define	SEARCH_DIR	304
+#define	MAP	305
+#define	ENTRY	306
+#define	NEXT	307
+#define	SIZEOF	308
+#define	ADDR	309
+#define	LOADADDR	310
+#define	MAX_K	311
+#define	MIN_K	312
+#define	STARTUP	313
+#define	HLL	314
+#define	SYSLIB	315
+#define	FLOAT	316
+#define	NOFLOAT	317
+#define	NOCROSSREFS	318
+#define	ORIGIN	319
+#define	FILL	320
+#define	LENGTH	321
+#define	CREATE_OBJECT_SYMBOLS	322
+#define	INPUT	323
+#define	GROUP	324
+#define	OUTPUT	325
+#define	CONSTRUCTORS	326
+#define	ALIGNMOD	327
+#define	AT	328
+#define	PROVIDE	329
+#define	CHIP	330
+#define	LIST	331
+#define	SECT	332
+#define	ABSOLUTE	333
+#define	LOAD	334
+#define	NEWLINE	335
+#define	ENDWORD	336
+#define	ORDER	337
+#define	NAMEWORD	338
+#define	ASSERT_K	339
+#define	FORMAT	340
+#define	PUBLIC	341
+#define	BASE	342
+#define	ALIAS	343
+#define	TRUNCATE	344
+#define	REL	345
+#define	INPUT_SCRIPT	346
+#define	INPUT_MRI_SCRIPT	347
+#define	INPUT_DEFSYM	348
+#define	CASE	349
+#define	EXTERN	350
+#define	START	351
+#define	VERS_TAG	352
+#define	VERS_IDENTIFIER	353
+#define	GLOBAL	354
+#define	LOCAL	355
+#define	VERSIONK	356
+#define	INPUT_VERSION_SCRIPT	357
+#define	KEEP	358
+
+
+extern YYSTYPE yylval;
