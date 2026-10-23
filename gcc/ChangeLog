@@ -1,3 +1,9 @@
+2026-10-24  Mateusz Kłysz  <mateuszklysz@icloud.com>
+
+	* config/mips/mips.h (CLASS_MAX_NREGS): One general register for a
+	TImode value on the R5900.
+	(Lombyte patch sce-991111b/0064, GNU GPL version 3.)
+
 2026-10-26  Mateusz Kłysz  <mateuszklysz@icloud.com>
 
 	* config/mips/mips.h (FIRST_PSEUDO_REGISTER, FIXED_REGISTERS,
