@@ -1,3 +1,17 @@
+2026-10-26  Mateusz Kłysz  <mateuszklysz@icloud.com>
+
+	* config/mips/mips.h (FIRST_PSEUDO_REGISTER, FIXED_REGISTERS,
+	CALL_USED_REGISTERS, REG_ALLOC_ORDER, REGISTER_NAMES,
+	DEBUG_REGISTER_NAMES): Add the VU0 registers vf0-vf31.
+	(CONDITIONAL_REGISTER_USAGE): Fix them.
+	(enum reg_class, REG_CLASS_NAMES, REG_CLASS_CONTENTS): Add VU_REGS
+	and TI_REGS.  ALL_REGS also takes $fcc5-$fcc7.
+	* config/mips/mips.c (mips_reg_names, mips_sw_reg_names,
+	mips_regno_to_class): Likewise.
+	(override_options): `j' is VU_REGS.
+	* config/mips/mips.md (movti_internal): Add the VU0 alternatives.
+	(Lombyte patch sn-2.95.2/0002, GNU GPL version 3.)
+
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* config/mips/mips.c (msvcrt_format_g): New function.
