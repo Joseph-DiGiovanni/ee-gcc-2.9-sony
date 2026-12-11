@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* README.SONY-EE: Name the Lombyte patches, licensed under GPL
+	version 3 only.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* README.SONY-EE: Describe building the compilers.
 
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>

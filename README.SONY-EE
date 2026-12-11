@@ -68,3 +68,8 @@ that; their files keep their notices.  The files under other licences,
 the GNU Library General Public License (COPYING.LIB) and the BSD- and
 MIT-style licences in their headers, keep them; they allow the files to
 be distributed as part of this branch.
+
+Two patches of the Lombyte project by Mateusz Kłysz, which give the
+compilers the VU0 registers and make a TImode reload in general
+registers take one register, are licensed under version 3 of the GPL
+only.
