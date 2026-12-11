@@ -150,6 +150,8 @@ extern char *mips_abi_string;		/* for -mabi={32,n32,64} */
 extern char *mips_entry_string;		/* for -mentry */
 extern char *mips_no_mips16_string;	/* for -mno-mips16 */
 extern char *mips_explicit_type_size_string;   /* for -mexplicit-type-size */
+extern char *mips_vu0_use_string;	/* SN: for -mvu0-use-vf0-vf<N> */
+extern int mips_vu0_max_reg;		/* SN: highest usable vf register */
 extern int mips_split_addresses;	/* perform high/lo_sum support */
 extern int dslots_load_total;		/* total # load related delay slots */
 extern int dslots_load_filled;		/* # filled load delay slots */
@@ -611,7 +613,10 @@ extern void		mips_select_section ();
   { "max-skip-functions=",	&mips_max_skip_funcs_string },		\
   /* END CYGNUS LOCAL */						\
   { "no-mips16", &mips_no_mips16_string	},                              \
-  { "explicit-type-size", &mips_explicit_type_size_string }		\
+  { "explicit-type-size", &mips_explicit_type_size_string },		\
+  /* SN: -mvu0-use-vf0-vf<N> lets the allocator use vf1..vf<N>.  */	\
+  { "vu0-use-vf0-", &mips_vu0_use_string,				\
+      "Specify the range of vu0 registers to use" }			\
 }
 
 /* This is meant to be redefined in the host dependent files.  */
@@ -737,6 +742,11 @@ do									\
       int regno;							\
       for (regno = 80; regno <= 110; regno++)				\
 	fixed_regs[regno] = call_used_regs[regno] = 1;			\
+      /* SN: -mvu0-use-vf0-vf<N> hands vf1..vf<N> to the register	\
+	 allocator, call-clobbered.  vf0 is the constant register.  */	\
+      for (regno = VU_REG_FIRST + 1;					\
+	   regno <= VU_REG_FIRST + mips_vu0_max_reg; regno++)		\
+	fixed_regs[regno] = 0;						\
     }									\
     SUBTARGET_CONDITIONAL_REGISTER_USAGE				\
   }									\
@@ -1690,6 +1700,12 @@ extern int mips_max_skip_funcs;
 #define MD1_REG_LAST  78
 #define MD1_REG_NUM   (MD1_REG_LAST - MD1_REG_FIRST + 1)
 
+/* SN: the VU0 macro mode registers vf0..vf31.  */
+#define VU_REG_FIRST 79
+#define VU_REG_LAST  110
+#define VU_REG_P(REGNO) \
+  ((unsigned) ((REGNO) - VU_REG_FIRST) <= VU_REG_LAST - VU_REG_FIRST)
+
 #define ST_REG_FIRST 67
 #define ST_REG_LAST  74
 #define ST_REG_NUM   (ST_REG_LAST - ST_REG_FIRST + 1)
@@ -1731,10 +1747,12 @@ extern int mips_max_skip_funcs;
 	? ((GET_MODE_SIZE (MODE) + UNITS_PER_WORD - 1) / UNITS_PER_WORD) \
 	: ((GET_MODE_SIZE (MODE) + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG))
 
-/* On the R5900, TImode values can fit into a general register.  */
+/* On the R5900, TImode values can fit into a general register, and (SN)
+   into a VU0 register.  */
 #undef HARD_REGNO_NREGS
 #define HARD_REGNO_NREGS(REGNO, MODE)					\
-  (TARGET_MIPS5900 && GP_REG_P (REGNO) && MODE == TImode ? 1		\
+  (TARGET_MIPS5900 && (GP_REG_P (REGNO) || VU_REG_P (REGNO))		\
+   && MODE == TImode ? 1						\
    : (! FP_REG_P (REGNO)						\
 	? ((GET_MODE_SIZE (MODE) + UNITS_PER_WORD - 1) / UNITS_PER_WORD) \
 	: ((GET_MODE_SIZE (MODE) + UNITS_PER_FPREG - 1) / UNITS_PER_FPREG)))
@@ -2228,7 +2246,9 @@ extern enum reg_class	mips_secondary_reload_class ();
   ((GET_MODE_SIZE (mode) + (size) - 1) / (size))
 
 #define CLASS_MAX_NREGS(CLASS, MODE)					\
-  (TARGET_MIPS5900 && (MODE) == TImode && (CLASS) <= GR_REGS ? 1	\
+  (TARGET_MIPS5900 && (MODE) == TImode					\
+   && ((CLASS) <= GR_REGS || (CLASS) == VU_REGS || (CLASS) == TI_REGS)	\
+   ? 1									\
    : (CLASS) == FP_REGS							\
    ? (TARGET_FLOAT64							\
       ? CLASS_UNITS (MODE, 8)						\

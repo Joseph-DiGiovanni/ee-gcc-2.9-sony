@@ -1,3 +1,18 @@
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config/mips/mips.h (mips_vu0_use_string, mips_vu0_max_reg):
+	Declare.
+	(TARGET_OPTIONS): Add -mvu0-use-vf0-.
+	(CONDITIONAL_REGISTER_USAGE): Unfix vf1..vf<N>.
+	(VU_REG_FIRST, VU_REG_LAST, VU_REG_P): New.
+	(HARD_REGNO_NREGS, CLASS_MAX_NREGS): A TImode value takes one VU0
+	register.
+	* config/mips/mips.c (mips_vu0_use_string, mips_vu0_max_reg): New.
+	(override_options): Parse -mvu0-use-vf0-vf<N>.  The VU0 registers
+	hold TImode values.
+	Give the lines after the changes the numbers abort () reports in
+	the 1.1 archive's mips.c.
+
 2026-10-24  Mateusz Kłysz  <mateuszklysz@icloud.com>
 
 	* config/mips/mips.h (CLASS_MAX_NREGS): One general register for a
