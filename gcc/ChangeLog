@@ -1,5 +1,9 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* COPYING: The GNU GPL version 3, not version 2.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* version.c (version_string): 2.9-ee-991111-01.
 	* config/mips/mips.md (divsf3, sqrtsf2 and the two rsqrt.s
 	patterns): Put two nops before div.s, sqrt.s and rsqrt.s.

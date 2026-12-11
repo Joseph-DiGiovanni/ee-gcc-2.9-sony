@@ -1,3 +1,7 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* COPYING: The GNU GPL version 3, not version 2.
+
 Fri Jun 05 19:06:44 1998  Eric Christopher (echristo@northpole.cygnus.com)
 
 	* send-pr.sh:  Added categories disclaimer.

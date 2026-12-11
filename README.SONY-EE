@@ -1,0 +1,63 @@
+Sony's GNU toolchain for the Emotion Engine, 2.9-ee-991111-01
+=============================================================
+
+The sources of Sony Computer Entertainment's Linux toolchain
+2.9-ee-991111-01 (Tool Chain Release 2.0, ee-gcc-2.9-ee-991111-01-src.zip:
+the first commit, and Sony's sce-patch, the second), with the changes
+that rebuild its programs on i686 GNU/Linux with a modern GCC:
+
+  ee-gcc   the driver (gcc/xgcc)
+  cpp      the preprocessor
+  cc1      the C compiler
+  cc1plus  the C++ compiler
+  as       GNU assembler 2.9-ee-991111 (gas/as-new)
+
+Each change is its own commit, described in its ChangeLog entry.
+
+
+Building
+--------
+
+You need a C compiler for i686 GNU/Linux (gcc -m32 and a 32-bit C
+library).  The tree carries the bison that makes the C and C++ parsers,
+as Sony's build used it.
+
+  mkdir build && cd build
+  CC="gcc -m32"
+  CFLAGS="-O2 -std=gnu89 -fcommon -fwrapv -fno-strict-aliasing"
+  CC="$CC" CFLAGS="$CFLAGS" ../configure --prefix=/usr/local/sce/ee/gcc \
+    --host=i686-pc-linux-gnu --target=ee --enable-c-cpplib \
+    --without-sim --disable-sim --disable-nls
+  make CC="$CC" CFLAGS="$CFLAGS" all-gas
+  make -C bison CC="$CC" CFLAGS="$CFLAGS"
+  make -C gcc CC="$CC" CFLAGS="$CFLAGS" \
+    BISON="$PWD/bison/bison -L $PWD/../bison/" cpp cc1 cc1plus xgcc
+
+Configure the tree from a directory directly below its top, as here:
+gcc's object directory then finds its sources as ../../gcc, and an
+internal error names the source file as Sony's build did
+(../../gcc/toplev.c).  Without a 32-bit terminal library gdb's configure
+stops the top-level configure; everything the programs above need is
+configured by then.  Configure the whole tree, ld/ included: only then
+does gcc's configure choose the split %hi/%lo addressing of Sony's
+build (TARGET_CPU_DEFAULT in gcc/tm.h ends in |20).
+
+
+Licence of this branch
+----------------------
+
+This branch, Sony's sources and the changes to them, is distributed
+under the GNU General Public License, version 3 (COPYING).  Sony's
+sources are free software under version 2 of that licence
+(COPYING.GPLv2) or (at your option) any later version, which allows
+that; their files keep their notices.  The files under other licences,
+the GNU Library General Public License (COPYING.LIB), newlib's
+(COPYING.NEWLIB) and the BSD- and MIT-style licences in their headers,
+keep them; they allow the files to be distributed as part of this
+branch.
+
+gdb/remote-deci2.c, Sony's DECI2 target for gdb, carries only Sony's
+copyright notice.  Sony published it as part of gdb, in the source
+release it made under the GPL, with the GPL's text and with gdb's
+Makefile.in and config/mips/txvu.mt changed to build it into gdb; it is
+distributed here under gdb's licence, as part of the branch.

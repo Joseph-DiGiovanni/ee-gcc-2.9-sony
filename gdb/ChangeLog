@@ -1,5 +1,9 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* COPYING: The GNU GPL version 3, not version 2.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* remote-deci2.c: New file, a DECI2 remote target.
 	* Makefile.in (ALLDEPFILES): Add remote-deci2.c.
 	(remote-deci2.o): New rule.

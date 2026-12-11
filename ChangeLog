@@ -1,5 +1,12 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* README.SONY-EE: New file.
+	* .gitignore: New file.
+	* COPYING: The GNU GPL version 3.
+	* COPYING.GPLv2: New file, the GNU GPL version 2, formerly COPYING.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* Makefile.in (CFLAGS_FOR_TARGET, LDFLAGS_FOR_TARGET)
 	(CXXFLAGS_FOR_TARGET): Add -G0.  From Sony's sce-patch.
 
