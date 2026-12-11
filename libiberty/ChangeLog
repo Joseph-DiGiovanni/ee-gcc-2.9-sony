@@ -1,3 +1,8 @@
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* obstack.c: With IMITATE_MSVC_BUILD, do not leave the functions to
+	the GNU C library.  Keep the line numbers abort () reports.
+
 1999-03-16  Stan Shebs  <shebs@andros.cygnus.com>
 
 	From Art Haas  <ahaas@neosoft.com>:

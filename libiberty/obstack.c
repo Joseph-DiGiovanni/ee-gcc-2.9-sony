@@ -41,13 +41,17 @@
    files, it is simpler to just do this in the source for each such file.  */
 
 #include <stdio.h>		/* Random thing to get __GNU_LIBRARY__.  */
-#if !defined (_LIBC) && defined (__GNU_LIBRARY__) && __GNU_LIBRARY__ > 1
+/* GCC imitating Sony's MSVC build uses this code, laid out by
+   -mms-bitfields, whose DEFAULT_ALIGNMENT is 8 as MSVC's.  */
+#if !defined (_LIBC) && defined (__GNU_LIBRARY__) && __GNU_LIBRARY__ > 1 \
+    && !defined (IMITATE_MSVC_BUILD)
 #include <gnu-versions.h>
 #if _GNU_OBSTACK_INTERFACE_VERSION == OBSTACK_INTERFACE_VERSION
 #define ELIDE_CODE
 #endif
 #endif
 
+#line 51
 
 #ifndef ELIDE_CODE
 

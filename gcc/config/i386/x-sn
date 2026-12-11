@@ -2,6 +2,10 @@
 # Windows, which rounds double arithmetic to 53 bits.  An i386 GNU/Linux
 # host does its double arithmetic in SSE2 to round the same way: the
 # register allocators weigh their candidates with doubles.
+# -mms-bitfields lays out structures as MSVC does (a long long on 8
+# bytes, so an rtx field too; bit-fields after a char in a new int): what
+# the compilers read past an object, as some error paths do, is then
+# what Sony's build read there.
 # IMITATE_MSVC_BUILD does what msvcrt and Windows did for that build
 # (system.h), and prints "compiled by CC" in -version.
-X_CFLAGS = -msse2 -mfpmath=sse -DIMITATE_MSVC_BUILD
+X_CFLAGS = -msse2 -mfpmath=sse -mms-bitfields -DIMITATE_MSVC_BUILD

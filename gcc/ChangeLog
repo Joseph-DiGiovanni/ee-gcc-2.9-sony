@@ -1,5 +1,9 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/i386/x-sn (X_CFLAGS): Add -mms-bitfields.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/i386/x-sn (X_CFLAGS): Define IMITATE_MSVC_BUILD.
 	* system.h (abort): With IMITATE_MSVC_BUILD, write msvcrt's message
 	and call the handler of SIGABRT, if any, before exiting with status 3
