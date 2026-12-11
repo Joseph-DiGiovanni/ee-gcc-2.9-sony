@@ -42,19 +42,37 @@ writes for 200 translation units (SN's GCC 2.95.3 and Sony's 2.9-ee
 compilers, -O2 -G0): every object is identical, byte for byte.
 
 The compilers were compared with Sony's cpp.exe, cc1.exe and
-cc1plus.exe (run with wibo) on the 3,077 C and C++ files of
+cc1plus.exe, run with Wine 11.23, on the 3,077 C and C++ files of
 gcc.c-torture, gcc.dg and g++.old-deja, with the EE predefines of the
-driver.  At -O2 -G0 2,936 compile to the same assembly with the same
-messages (all C files but 7); on 37 preprocessed C and C++ library
-units of a PlayStation 2 game the preprocessor output is the same for
-all and the assembly for 36.
+driver, at -O0 -G8, -O1 -G0, -O2 -G0, -O3 -G0, -O0 -g, -O1 -g, -O2 -g,
+-O3 -g, -O2 -G0 -Wall, -O2 -G0 -fno-exceptions -fno-rtti and -O2 -G0
+-finline-functions.  The assembly, the messages and the exit status are
+the same for all, the files with errors on which either program dies
+of an access violation or aborts among them, but for one: at -g the
+assembly cc1 leaves when 950922-1.c makes it die stops elsewhere,
+because the directory in its first stabs line (Z:\\... in Sony's) has
+another length; run from a directory of the same length, it is the
+same.
 
-Not reproduced yet.  Sony's Windows compilers say they are
-2.9-ee-991111b/r4, and r4 has changes the 1.1 archive lacks: the VU0
-registers vf0-vf31 with -mvu0-use-vf0-vf<N> (which change some
-register allocation), -fdefault-single-float, -Wpromote-doubles, the
-#@stabs line and other stabs details, and MSVC's abort ("abnormal
-program termination", exit status 3).
+Under wibo 1.2.0, which cannot deliver an access violation to the
+program's handlers and gives the main thread 1 MB of stack, not the
+10 MB cc1.exe asks for, Sony's cc1plus.exe dies where under Wine it
+bails out; and eh43.C gets two exception table entries less, because
+wibo's heap gives back the memory of a freed label where Sony's
+remove_handler, comparing labels by pointer, takes it for another.
+
+On 37 preprocessed C and C++ library units of a PlayStation 2 game the
+preprocessor output and the assembly are the same for all, with and
+without -fdata-sections.
+
+Sony's Windows compilers say they are 2.9-ee-991111b/r4, a build with
+changes the 1.1 archive lacks; this branch adds them: four changes of
+2000 (from 2.9-ee-991111-01), the VU0 registers vf0-vf31 with
+-mvu0-use-vf0-vf<N>, -fdefault-single-float, -Wpromote-doubles,
+#@stabs with GAS, and what its MSVC build did differently: the float
+comments; abort, the stdio buffers and the exit status of a fault; the
+layout of structures and obstacks; and what the sibling call pass and
+the stabs found where they read past an object.
 
 
 Licence of this branch

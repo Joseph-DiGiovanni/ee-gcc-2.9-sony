@@ -1,5 +1,11 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cc1-version.c: New file.
+	* Makefile.in (OBJS): cc1-version.o for version.o.
+	(cc1-version.o): New rule.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.c (mips_output_filename): Output #@stabs and
 	warn of a file change inside a function with GAS too.
 

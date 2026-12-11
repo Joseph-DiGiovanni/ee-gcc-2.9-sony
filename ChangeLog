@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* README.SONY-EE: Say what the branch adds of 2.9-ee-991111b/r4 and
+	how its compilers compare with Sony's.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* README.SONY-EE: Name the Lombyte patches, licensed under GPL
 	version 3 only.
 

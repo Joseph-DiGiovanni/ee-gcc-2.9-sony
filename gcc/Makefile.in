@@ -644,7 +644,7 @@ SCHED_PREFIX = @sched_prefix@
 SCHED_CFLAGS = @sched_cflags@
 
 # Language-independent object files.
-OBJS = toplev.o version.o tree.o print-tree.o stor-layout.o fold-const.o \
+OBJS = toplev.o cc1-version.o tree.o print-tree.o stor-layout.o fold-const.o \
  function.o stmt.o except.o expr.o calls.o expmed.o explow.o optabs.o \
  varasm.o rtl.o print-rtl.o rtlanal.o emit-rtl.o genrtl.o real.o regmove.o \
  dbxout.o sdbout.o dwarfout.o dwarf2out.o xcoffout.o bitmap.o alias.o \
@@ -1417,6 +1417,7 @@ gencheck.o : gencheck.c hconfig.h system.h
 dumpvers: dumpvers.c
 
 version.o: version.c
+cc1-version.o: cc1-version.c
 obstack.o: $(srcdir)/../libiberty/obstack.c $(CONFIG_H)
 	rm -f obstack.c
 	$(LN_S) $(srcdir)/../libiberty/obstack.c obstack.c
