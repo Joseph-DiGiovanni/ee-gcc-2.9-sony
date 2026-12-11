@@ -4927,19 +4927,14 @@ append_random_chars (template)
   static unsigned HOST_WIDE_INT value;
   unsigned HOST_WIDE_INT v;
 
-#ifdef HAVE_GETTIMEOFDAY
-  struct timeval tv;
-#endif
-
   template += strlen (template);
 
-#ifdef HAVE_GETTIMEOFDAY
-  /* Get some more or less random data.  */
-  gettimeofday (&tv, NULL);
-  value += ((unsigned HOST_WIDE_INT) tv.tv_usec << 16) ^ tv.tv_sec ^ getpid ();
-#else
-  value += getpid ();
-#endif
+  /* Sony's Windows build, which has no gettimeofday, added getpid () to
+     VALUE here, so a file that defines no global object named its EH
+     frame function and anonymous namespaces differently on every run.
+     Adding nothing gives the names Sony's build gives as process 0, and
+     gives them every time.  */
+#line 4943
 
   v = value;
 
