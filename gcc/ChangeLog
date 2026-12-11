@@ -1,3 +1,12 @@
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* c-gperf.h: New file, generated from c-parse.gperf by gperf 2.7.1.
+	* cppobscure.c: Include <utime.h> on hosts other than Windows.
+	* config/i386/x-sn: New file.
+	* configure.in (i[34567]86-*-linux-gnu*): Add i386/x-sn to
+	xmake_file.
+	* configure: Regenerate.
+
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* COPYING: The GNU GPL version 3, not version 2.

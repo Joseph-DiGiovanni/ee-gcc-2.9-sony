@@ -27,7 +27,11 @@ Boston, MA 02111-1307, USA.  */
 #include "cpplib.h"
 #include "cpphash.h"
 #include "cppobscure.h"
+#ifdef _WIN32
 #include <sys/utime.h>
+#else
+#include <utime.h>
+#endif
 
 #ifndef DIR_SEPARATOR
 #define DIR_SEPARATOR '/'

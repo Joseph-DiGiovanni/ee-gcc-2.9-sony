@@ -6,7 +6,10 @@ gnu-ee-binutils-gcc-1.1.tar.gz (the first commit), with the changes
 that rebuild the programs of Sony's Windows toolchain of that version
 on i686 GNU/Linux:
 
-  as      GNU assembler 2.9-ee-991111b (ee/bin/as.exe)
+  as       GNU assembler 2.9-ee-991111b (ee/bin/as.exe)
+  cpp      the preprocessor (lib/gcc-lib/ee/2.9-ee-991111/cpp.exe)
+  cc1      the C compiler (cc1.exe)
+  cc1plus  the C++ compiler (cc1plus.exe)
 
 Each change is its own commit, described in its ChangeLog entry.
 
@@ -15,12 +18,17 @@ Building
 --------
 
 You need a C compiler for i686 GNU/Linux (gcc -m32 and a 32-bit C
-library) and flex.
+library), flex, and for the compilers bison 1.25 (the tree of
+2.9-ee-991111-01 carries it).
 
   mkdir build && cd build
-  CC="gcc -m32" CFLAGS="-O2 -std=gnu89 -fcommon" \
-    ../configure --host=i686-pc-linux-gnu --target=ee --disable-nls
-  make all-gas
+  CC="gcc -m32"
+  CFLAGS="-O2 -std=gnu89 -fcommon -fwrapv -fno-strict-aliasing"
+  CC="$CC" CFLAGS="$CFLAGS" ../configure --host=i686-pc-linux-gnu \
+    --target=ee --enable-c-cpplib --disable-nls
+  make CC="$CC" CFLAGS="$CFLAGS" all-gas
+  make -C libiberty CC="$CC" CFLAGS="$CFLAGS"
+  make -C gcc CC="$CC" CFLAGS="$CFLAGS" cpp cc1 cc1plus
 
 The assembler is gas/as-new.  The target alias ee stands for
 mips64r5900-sky-elf, the target of Sony's build.
@@ -32,6 +40,21 @@ Checking
 The assembler was compared with Sony's as.exe on the assembly GCC
 writes for 200 translation units (SN's GCC 2.95.3 and Sony's 2.9-ee
 compilers, -O2 -G0): every object is identical, byte for byte.
+
+The compilers were compared with Sony's cpp.exe, cc1.exe and
+cc1plus.exe (run with wibo) on the 3,077 C and C++ files of
+gcc.c-torture, gcc.dg and g++.old-deja, with the EE predefines of the
+driver.  At -O2 -G0 2,936 compile to the same assembly with the same
+messages (all C files but 7); on 37 preprocessed C and C++ library
+units of a PlayStation 2 game the preprocessor output is the same for
+all and the assembly for 36.
+
+Not reproduced yet.  Sony's Windows compilers say they are
+2.9-ee-991111b/r4, and r4 has changes the 1.1 archive lacks: the VU0
+registers vf0-vf31 with -mvu0-use-vf0-vf<N> (which change some
+register allocation), -fdefault-single-float, -Wpromote-doubles, the
+#@stabs line and other stabs details, and MSVC's abort ("abnormal
+program termination", exit status 3).
 
 
 Licence of this branch

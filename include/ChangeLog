@@ -1,3 +1,9 @@
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* obstack.h (obstack_ptr_grow, obstack_int_grow)
+	(obstack_ptr_grow_fast, obstack_int_grow_fast): Advance next_free
+	without a cast as an lvalue.
+
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
 	* COPYING: The GNU GPL version 3, not version 2.
