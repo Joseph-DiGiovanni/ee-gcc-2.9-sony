@@ -43,6 +43,29 @@ does gcc's configure choose the split %hi/%lo addressing of Sony's
 build (TARGET_CPU_DEFAULT in gcc/tm.h ends in |20).
 
 
+Checking
+--------
+
+The programs were compared with Sony's (sha256 of ee-gcc 64d0a50f...,
+cpp f85a54d2..., cc1 b9aef69f..., cc1plus da6ef339..., as 296af123...).
+
+- The compilers, through the driver with -S, on the 3,077 C and C++
+  files of gcc.c-torture, gcc.dg and g++.old-deja at -O0 -G8, -O1 -G0,
+  -O2 -G0, -O3 -G0, -O2 -g, -O2 -G0 -fexceptions and -O2 -G0
+  -fno-exceptions -fno-rtti, five runs each: the assembly, the messages
+  and the exit status are the same in all 107,695 comparisons.  Sony's
+  cc1plus names some symbols from the time of day; it was run with
+  gettimeofday returning the process id and 0, which gives the names
+  this one always gives.
+- cc1 and cc1plus on 60 preprocessed C and C++ library units of a
+  PlayStation 2 game, with and without -fdata-sections: the same.
+- The assembler on the 14,934 assembly files Sony's compilers wrote
+  above, at the same -O and -G, and on the 60 units' assembly: the
+  objects and messages (but for the program's path) are the same.
+- --help and --version of every program are the same.  cc1 -version
+  names the compiler that built it.
+
+
 Licence of this branch
 ----------------------
 
