@@ -351,6 +351,9 @@ extern int flag_schedule_speculative_load_dangerous;
    by a cheaper branch, on a count register. */
 extern int flag_branch_on_count_reg;
 
+/* SN: -fdefault-single-float.  */
+extern int flag_default_single_float;
+
 
 /* CYGNUS LOCAL meissner/nortel */
 extern int flag_optimize_comparisons;

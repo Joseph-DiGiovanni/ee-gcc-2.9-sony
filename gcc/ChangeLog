@@ -1,5 +1,17 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* toplev.c (flag_default_single_float, warn_double_promotion): New.
+	(f_options): Add -fdefault-single-float.
+	(documented_lang_options): Add -Wpromote-doubles.
+	* flags.h (flag_default_single_float): Declare.
+	* c-tree.h (warn_double_promotion): Declare.
+	* c-decl.c (c_decode_option): Handle -Wpromote-doubles.
+	* c-lex.c (yylex): With -fdefault-single-float every floating
+	constant is a float, as if it had the suffix f; -Wpromote-doubles
+	warns of one that is a double.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (REGISTER_MOVE_COST): Moves between VU0
 	registers, between VU0 and general registers and within TI_REGS
 	cost 3.

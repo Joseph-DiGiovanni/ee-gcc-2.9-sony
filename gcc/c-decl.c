@@ -836,6 +836,10 @@ c_decode_option (argc, argv)
     warn_conversion = 1;
   else if (!strcmp (p, "-Wno-conversion"))
     warn_conversion = 0;
+  else if (!strcmp (p, "-Wpromote-doubles"))
+    warn_double_promotion = 1;
+  else if (!strcmp (p, "-Wno-promote-doubles"))
+    warn_double_promotion = 0;
   else if (!strcmp (p, "-Wparentheses"))
     warn_parentheses = 1;
   else if (!strcmp (p, "-Wno-parentheses"))
@@ -911,6 +915,7 @@ c_decode_option (argc, argv)
   else
     return strings_processed;
 
+#line 914
   return 1;
 }
 

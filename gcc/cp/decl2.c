@@ -715,6 +715,8 @@ lang_decode_option (argc, argv)
 	warn_nonvdtor = setting;
       else if (!strcmp (p, "extern-inline"))
 	warn_extern_inline = setting;
+      else if (!strcmp (p, "promote-doubles"))
+	warn_double_promotion = setting;
       else if (!strcmp (p, "reorder"))
 	warn_reorder = setting;
       else if (!strcmp (p, "synth"))

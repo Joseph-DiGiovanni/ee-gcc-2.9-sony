@@ -1579,6 +1579,11 @@ yylex ()
 		    c = GETC();
 		  }
 
+		/* SN: with -fdefault-single-float every floating constant
+		   is a float, as if it had the suffix f.  */
+		if (flag_default_single_float)
+		  fflag = 1;
+
 		/* The second argument, machine_mode, of REAL_VALUE_ATOF
 		   tells the desired precision of the binary result
 		   of decimal-to-binary conversion.  */
@@ -1623,6 +1628,9 @@ yylex ()
 		    conversion_errno = errno;
 		    if (REAL_VALUE_ISINF (value) && pedantic)
 		      warning ("floating point number exceeds range of `double'");
+		    /* SN: -Wpromote-doubles.  */
+		    if (warn_double_promotion)
+		      warning ("constant promoted to double");
 		  }
 
 		set_float_handler (NULL_PTR);

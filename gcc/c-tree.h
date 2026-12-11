@@ -512,6 +512,9 @@ extern int warn_char_subscripts;
 
 extern int warn_conversion;
 
+/* SN: Warn of a floating constant that is a double.  */
+extern int warn_double_promotion;
+
 /* Warn if main is suspicious. */
 
 extern int warn_main;

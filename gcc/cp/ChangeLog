@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cp-tree.h (warn_double_promotion): Declare.
+	* decl2.c (lang_decode_option): Accept -Wpromote-doubles.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* pt.c (tsubst_expr): Pass the cv-qualifier of an ASM_STMT through.
 	From Sony's 2.9-ee-991111-01.
 

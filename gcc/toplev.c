@@ -706,6 +706,14 @@ int flag_schedule_speculative_load_dangerous = 0;
    by a cheaper branch, on a count register. */
 int flag_branch_on_count_reg;
 
+/* SN: -fdefault-single-float, a floating constant without a suffix is
+   a float in C.  */
+int flag_default_single_float;
+
+/* SN: -Wpromote-doubles, warn of a floating constant that is a double
+   in C.  */
+int warn_double_promotion;
+
 /* END CYGNUS LOCAL meissner/nortel */
 int flag_optimize_comparisons = 0;
 /* END CYGNUS LOCAL meissner/nortel */
@@ -963,6 +971,8 @@ lang_independent_options f_options[] =
   {"sched-spec-load-dangerous",&flag_schedule_speculative_load_dangerous, 1,
    "Allow speculative motion of more loads" },
 #endif  /* HAIFA */
+  {"default-single-float",&flag_default_single_float, 1,
+   "Any integer will default to type float rather than double"},
   {"branch-count-reg",&flag_branch_on_count_reg, 1,
    "Replace add,compare,branch with branch on count reg"},
 /* END CYGNUS LOCAL meissner/nortel */
@@ -1151,6 +1161,8 @@ documented_lang_options[] =
   { "-Wno-parentheses", "" },
   { "-Wpointer-arith", "Warn about function pointer arithmetic" },
   { "-Wno-pointer-arith", "" },
+  { "-Wpromote-doubles", "Warn if GCC promotes something to a double" },
+  { "-Wno-promote-doubles", "" },
   { "-Wredundant-decls",
     "Warn about multiple declarations of the same object" },
   { "-Wno-redundant-decls", "" },
@@ -1169,6 +1181,7 @@ documented_lang_options[] =
   { "-Wwrite-strings", "Mark strings as 'const char *'"},
   { "-Wno-write-strings", "" },
 
+#line 1172
   /* These are for languages with USE_CPPLIB.  */
   /* These options are already documented in cpplib.c */
   { "--help", "" },

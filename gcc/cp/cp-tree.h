@@ -429,6 +429,9 @@ extern int warn_pointer_arith;
 
 extern int warn_parentheses;
 
+/* SN: -Wpromote-doubles, which cc1plus accepts and ignores.  */
+extern int warn_double_promotion;
+
 /* Nonzero means warn about multiple (redundant) decls for the same single
    variable or function.  */
 
