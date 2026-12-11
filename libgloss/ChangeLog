@@ -1,3 +1,7 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* mips/lsi33k-stub.h: Remove.
+
 Sun Feb 28 23:39:32 1999  Geoffrey Noer  <noer@cygnus.com>
 
 	* libnosys/configure.in: Check cygwin*, not cygwin32.
