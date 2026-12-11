@@ -1,3 +1,7 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* COPYING: The GNU GPL version 3, not version 2.
+
 1999-02-22  Jim Lemke  <jlemke@cygnus.com>
 
 	* bfdlink.h (bfd_link_info): add field "mpc860c0".

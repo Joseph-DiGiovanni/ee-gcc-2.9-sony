@@ -69,6 +69,18 @@ case $1 in
 	;;
 esac
 
+# CYGNUS LOCAL marketing-names
+# Here we handle any "marketing" names - translating them to
+#  standard triplets
+case $1 in
+	ee)
+		set mips64r5900-sky-elf
+		;;
+	*)
+		;;
+esac
+# END CYGNUS LOCAL marketing-names
+
 # Separate what the user gave into CPU-COMPANY and OS or KERNEL-OS (if any).
 # Here we must recognize all the valid KERNEL-OS combinations.
 maybe_os=`echo $1 | sed 's/^\(.*\)-\([^-]*-[^-]*\)$/\2/'`

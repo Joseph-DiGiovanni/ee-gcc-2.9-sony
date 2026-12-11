@@ -1,5 +1,9 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* COPYING: The GNU GPL version 3, not version 2.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/tc-mips.c (check_branch_or_jump_insn): New function, SCE
 	local, from Sony's 2.9-ee-991111-01 patch.
 	(append_insn): On the R5900, pad a loop of fewer than five
