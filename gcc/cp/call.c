@@ -1133,7 +1133,7 @@ add_function_candidate (candidates, fn, arglist, flags)
 {
   tree parmlist = TYPE_ARG_TYPES (TREE_TYPE (fn));
   int i, len;
-  tree convs;
+  tree convs = NULL_TREE;
   tree parmnode, argnode;
   int viable = 1;
 
