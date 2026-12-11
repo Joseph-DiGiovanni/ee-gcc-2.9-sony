@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* pt.c (tsubst_expr): Pass the cv-qualifier of an ASM_STMT through.
+	From Sony's 2.9-ee-991111-01.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* call.c (add_function_candidate): Initialize CONVS.
 	* rtti.c (build_x_typeid): Initialize NONNULL to 1.
 

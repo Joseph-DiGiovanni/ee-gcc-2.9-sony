@@ -147,6 +147,7 @@ extern struct rtx_def *mips_function_value ();
 		 mips_save_gp_regs * UNITS_PER_WORD);			\
 	    }								\
 	  if (mips_abi == ABI_EABI					\
+	      && ! TARGET_MIPS5900					\
 	      && ! TARGET_SOFT_FLOAT					\
 	      && (CUM).fp_arg_words < MAX_ARGS_IN_REGISTERS - mips_fp_off) \
 	    {								\

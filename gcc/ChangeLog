@@ -1,5 +1,14 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/abi64.h (SETUP_INCOMING_VARARGS): Do not save the
+	floating point argument registers for the R5900.
+	* jump.c (jump_optimize_1): Once set, leave CAN_REACH_END set.  When
+	optimizing, delete the NOTE_INSN_FUNCTION_END note found.
+	* gcse.c (gcse_main): Free the basic block information.
+	From Sony's 2.9-ee-991111-01.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* cpplib.c (cpp_get_token): Set START_LINE, START_COLUMN and
 	OLD_WRITTEN for a wide character or string constant too.
 
