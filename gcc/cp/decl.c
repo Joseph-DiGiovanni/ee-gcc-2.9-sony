@@ -8974,7 +8974,7 @@ grokdeclarator (declarator, declspecs, decl_context, initialized, attrlist)
   /* Look inside a declarator for the name being declared
      and get it as a string, for an error message.  */
   {
-    tree *next = &declarator;
+    tree *next = &declarator, dtor_name;
     register tree decl;
     name = NULL;
 
@@ -9031,7 +9031,7 @@ grokdeclarator (declarator, declspecs, decl_context, initialized, attrlist)
 			    name, rename);
 		  TREE_OPERAND (decl, 0) = rename;
 		}
-	      next = &name;
+	      dtor_name = name, next = &dtor_name;	/* NAME dies here */
 	    }
 	    break;
 
