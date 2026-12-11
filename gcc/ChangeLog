@@ -1,5 +1,10 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* tree.c (append_random_chars): Add nothing to VALUE, so the
+	names are the same on every run.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* COPYING: The GNU GPL version 3, not version 2.
 
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
