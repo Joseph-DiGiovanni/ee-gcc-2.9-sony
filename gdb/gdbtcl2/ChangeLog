@@ -1,3 +1,14 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* interface.tcl (set_target_name): Wait for the target name; take
+	the host of a deci2 target from the preferences.
+	* targetselection.itb (TargetSelection::_init_db): Add the deci2
+	target.
+	(TargetSelection::config_dialog): Ask for its host and port.
+	(TargetSelection::change_target): Its port defaults to 8510.
+	(TargetSelection::change_baud): Do not set remotebaud for it.
+	All from Sony's sce-patch.
+
 1999-03-18  Keith Seitz  <keiths@cygnus.com>
 
 	* prefs.tcl (pref_read): Change unix preference filename

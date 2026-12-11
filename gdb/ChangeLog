@@ -1,3 +1,11 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* remote-deci2.c: New file, a DECI2 remote target.
+	* Makefile.in (ALLDEPFILES): Add remote-deci2.c.
+	(remote-deci2.o): New rule.
+	* config/mips/txvu.mt (TDEPFILES): Add remote-deci2.o.
+	All from Sony's sce-patch.
+
 1999-07-16  Ian Carmichael  <iancarm@cygnus.com>
 
 	* Cheap hacks to turn off gdb-tk.  Need much better fix for devo.

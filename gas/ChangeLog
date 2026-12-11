@@ -1,3 +1,11 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* config/tc-mips.c (check_branch_or_jump_insn): New function, SCE
+	local, from Sony's sce-patch.
+	(append_insn): On the R5900, pad a loop of fewer than five
+	instructions with nops before its backward branch and keep the
+	delay slot of a five-instruction loop unfilled.
+
 1999-11-08  Andrew Haley  <aph@cygnus.com>
 
 	* app.c (do_scrub_chars): When in State 10, treat backslash
