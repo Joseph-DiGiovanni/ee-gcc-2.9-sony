@@ -1,5 +1,15 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.h (REGISTER_MOVE_COST): Moves between VU0
+	registers, between VU0 and general registers and within TI_REGS
+	cost 3.
+	* config/mips/mips.md (type): Add vu0move, vu0xfer, vu0load and
+	vu0store.
+	(memory, vu0_alu, vu0): Function units for them.
+	(movti_internal): Use them.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/mips.h (mips_vu0_use_string, mips_vu0_max_reg):
 	Declare.
 	(TARGET_OPTIONS): Add -mvu0-use-vf0-.
