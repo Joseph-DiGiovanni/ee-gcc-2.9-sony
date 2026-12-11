@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (mips_output_filename): Output #@stabs and
+	warn of a file change inside a function with GAS too.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/i386/x-sn (X_CFLAGS): Add -mms-bitfields.
 
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>

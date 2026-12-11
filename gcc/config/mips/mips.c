@@ -5448,8 +5448,9 @@ mips_output_filename (stream, name)
       SET_FILE_NUMBER ();
       current_function_file = name;
       ASM_OUTPUT_FILENAME (stream, num_source_filenames, name);
-      /* This tells mips-tfile that stabs will follow.  */
-      if (!TARGET_GAS && write_symbols == DBX_DEBUG)
+      /* This tells mips-tfile that stabs will follow.  SN emits it with
+	 GAS too.  */
+      if (write_symbols == DBX_DEBUG)
 	fprintf (stream, "\t#@stabs\n");
     }
 
@@ -5464,7 +5465,7 @@ mips_output_filename (stream, name)
   else if (name != current_function_file
       && strcmp (name, current_function_file) != 0)
     {
-      if (inside_function && !TARGET_GAS)
+      if (inside_function)
 	{
 	  if (!file_in_function_warning)
 	    {
