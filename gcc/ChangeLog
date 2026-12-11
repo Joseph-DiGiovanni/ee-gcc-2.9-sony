@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* integrate.c (expand_inline_function): Load the DECL_RTL of
+	DECL_RESULT before testing for a void function.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* tree.c (append_random_chars): Add nothing to VALUE, so the
 	names are the same on every run.
 

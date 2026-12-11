@@ -1754,7 +1754,11 @@ expand_inline_function (fndecl, parms, target, ignore, type,
      REG_FUNCTION_RETURN_VALUE_P.  */
 
   map->inline_target = 0;
-  loc = DECL_RTL (DECL_RESULT (fndecl));
+  /* After errors DECL_RESULT can be null here.  Sony's build loaded LOC
+     for every function and crashed then; a modern compiler moves the load
+     into the branches that use LOC, so keep it here.  */
+  loc = *(rtx volatile *) &DECL_RTL (DECL_RESULT (fndecl));
+#line 1758
   if (TYPE_MODE (type) == VOIDmode)
     /* There is no return value to worry about.  */
     ;
