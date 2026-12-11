@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* call.c (add_function_candidate): Initialize CONVS.
+	* rtti.c (build_x_typeid): Initialize NONNULL to 1.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* decl.c (grokdeclarator): Keep the name of a destructor in
 	DTOR_NAME, which outlives the block where NEXT is pointed at it.
 

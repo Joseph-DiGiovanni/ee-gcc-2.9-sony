@@ -252,7 +252,7 @@ build_x_typeid (exp)
 {
   tree cond = NULL_TREE;
   tree type = TREE_TYPE (tinfo_fn_type);
-  int nonnull;
+  int nonnull = 1;
 
   if (TYPE_SIZE (type_info_type_node) == NULL_TREE)
     {
