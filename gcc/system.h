@@ -368,6 +368,60 @@ extern int setrlimit ();
 #define volatile
 #endif
 
+#ifndef abort
+#ifdef IMITATE_MSVC_BUILD
+/* As msvcrt's abort, which Sony's Windows build called: write its
+   message past the stdio buffers, call the handler of SIGABRT if there
+   is one (cc1plus has one), and exit with status 3 without flushing.  */
+#include <signal.h>
+#define abort()							\
+({									\
+  static const char msvc_abort_message[]				\
+    = "\nabnormal program termination\n";				\
+  void (*msvc_abort_handler) PROTO ((int));				\
+									\
+  write (2, msvc_abort_message, sizeof msvc_abort_message - 1);	\
+  msvc_abort_handler = signal (SIGABRT, SIG_DFL);			\
+  if (msvc_abort_handler != SIG_DFL && msvc_abort_handler != SIG_IGN)	\
+    (*msvc_abort_handler) (SIGABRT);					\
+  _exit (3);								\
+})
+#endif /* IMITATE_MSVC_BUILD */
+#endif /* !abort */
+
+#ifdef IMITATE_MSVC_BUILD
+/* What msvcrt and Windows did for Sony's Windows build.  msvcrt buffers
+   stdout and stderr in 4096 bytes when they are not a console, as it
+   does the assembler file (IO_BUFFER_SIZE).  An access violation or an
+   illegal instruction that no handler takes ends the program with the
+   exception code (0xC0000005, 0xC000001D), of which a POSIX parent sees
+   the low byte, and without flushing.  Each main starts with
+   IMITATE_MSVC_STARTUP.  */
+#include <signal.h>
+#define IO_BUFFER_SIZE 4096
+static void msvc_unhandled_exception PROTO ((int)) ATTRIBUTE_UNUSED;
+static void
+msvc_unhandled_exception (sig)
+     int sig;
+{
+  _exit (sig == SIGILL ? 0x1d : 0x05);
+}
+#define IMITATE_MSVC_STARTUP()						\
+  do									\
+    {									\
+      if (! isatty (fileno (stdout)))					\
+	setvbuf (stdout, NULL, _IOFBF, IO_BUFFER_SIZE);		\
+      if (! isatty (fileno (stderr)))					\
+	setvbuf (stderr, NULL, _IOFBF, IO_BUFFER_SIZE);		\
+      signal (SIGSEGV, msvc_unhandled_exception);			\
+      signal (SIGBUS, msvc_unhandled_exception);			\
+      signal (SIGILL, msvc_unhandled_exception);			\
+    }									\
+  while (0)
+#else
+#define IMITATE_MSVC_STARTUP()
+#endif /* IMITATE_MSVC_BUILD */
+
 /* Redefine abort to report an internal error w/o coredump, and reporting the
    location of the error in the source file.  */
 #ifndef abort

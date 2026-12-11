@@ -67,6 +67,7 @@ main (argc, argv)
   int argi = 1;  /* Next argument to handle.  */
   struct cpp_options *opts = &options;
 
+  IMITATE_MSVC_STARTUP ();
   p = argv[0] + strlen (argv[0]);
   while (p != argv[0] && p[-1] != '/') --p;
   progname = p;

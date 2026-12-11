@@ -1,5 +1,17 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/i386/x-sn (X_CFLAGS): Define IMITATE_MSVC_BUILD.
+	* system.h (abort): With IMITATE_MSVC_BUILD, write msvcrt's message
+	and call the handler of SIGABRT, if any, before exiting with status 3
+	without flushing.
+	(IO_BUFFER_SIZE, msvc_unhandled_exception, IMITATE_MSVC_STARTUP): New,
+	with IMITATE_MSVC_BUILD.
+	* toplev.c (main): Start with IMITATE_MSVC_STARTUP.
+	(print_version): With IMITATE_MSVC_BUILD, say compiled by CC.
+	* cppmain.c (main): Start with IMITATE_MSVC_STARTUP.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* toplev.c (flag_default_single_float, warn_double_promotion): New.
 	(f_options): Add -fdefault-single-float.
 	(documented_lang_options): Add -Wpromote-doubles.

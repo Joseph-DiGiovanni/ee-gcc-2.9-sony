@@ -4850,6 +4850,8 @@ main (argc, argv)
   int version_flag = 0;
   char *p;
 
+  IMITATE_MSVC_STARTUP ();
+#line 4840
   /* save in case md file wants to emit args as a comment.  */
   save_argc = argc;
   save_argv = argv;
@@ -5647,7 +5649,7 @@ print_version (file, indent)
   fprintf (file, "%s%s%s version %s", indent, *indent != 0 ? " " : "",
 	   language_string, version_string);
   fprintf (file, " (%s)", TARGET_NAME);
-#ifdef __GNUC__
+#if defined (__GNUC__) && ! defined (IMITATE_MSVC_BUILD)
 #ifndef __VERSION__
 #define __VERSION__ "[unknown]"
 #endif
