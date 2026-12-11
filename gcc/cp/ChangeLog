@@ -1,3 +1,8 @@
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
+	* decl.c (grokdeclarator): Keep the name of a destructor in
+	DTOR_NAME, which outlives the block where NEXT is pointed at it.
+
 1999-08-18  Gavin Romig-Koch  <gavin@cygnus.com>
 
 	* cp-tree.h (init_cplus_unsave): New.
