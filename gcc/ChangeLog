@@ -1,5 +1,33 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* sibcall.c: Include output.h.
+	(sibcall_cleanup): New variable.
+	(optimize_sibling_and_tail_recursive_calls): Pass it to
+	find_basic_blocks as DO_CLEANUP.
+	* rtl.h, c-tree.h (sibcall_cleanup): Declare.
+	* integrate.c (output_inline_function): Set it to 1 around
+	rest_of_compilation.
+	* profile.c (output_func_start_profiler): Likewise.
+	* expr.c (expand_expr): Set it to whether MODE is not VOIDmode
+	around the call of lang_expand_expr.
+	* c-parse.in (fndef, nested_function, notype_nested_function): Set
+	it to whether $1 is nonzero before finish_function.
+	* c-lang.c (finish_file): Set it to 1 around finish_function for
+	the constructor function.
+	* loop.c (find_and_verify_loops): Store a LOOP_CONT note outside
+	any loop in the last element of loop_number_cont_dominator, not
+	before loop_number_loop_cont.
+	* jump.c (delete_barrier_successors): Look at SET_SRC and SET_DEST
+	of a SET only.
+	* except.c: Include <signal.h>.
+	(remove_handler): Also compare the label number.
+	(get_first_handler): Die of SIGSEGV for a region not in the table.
+	* config/mips/mips.c (mips_dbx_regno_past_end): New.
+	* config/mips/mips.h (mips_dbx_regno_past_end): Declare.
+	(DBX_REGISTER_NUMBER): Use it for a pseudo register.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* integrate.c (expand_inline_function): Load the DECL_RTL of
 	DECL_RESULT before testing for a void function.
 

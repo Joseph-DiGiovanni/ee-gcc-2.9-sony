@@ -3417,6 +3417,7 @@ output_inline_function (fndecl)
 {
   rtx head;
   rtx last;
+  int save_sibcall_cleanup;
 
   /* Things we allocate from here on are part of this function, not
      permanent.  */
@@ -3519,7 +3520,10 @@ output_inline_function (fndecl)
   DECL_INLINE (fndecl) = 0;
 
   /* Compile this function all the way down to assembly code.  */
+  save_sibcall_cleanup = sibcall_cleanup;
+  sibcall_cleanup = 1;
   rest_of_compilation (fndecl);
+  sibcall_cleanup = save_sibcall_cleanup;
 
   current_function_decl = 0;
 }

@@ -9347,3 +9347,52 @@ mips_expand_call_value (operands, sibcall)
 							 GP_REG_FIRST + 31)));
 }
 /* END CYGNUS LOCAL */
+
+/* The stabs of an object of variable size addressed through a pseudo
+   register give DBX_REGISTER_NUMBER of the pseudo, which Sony's
+   cc1.exe and cc1plus.exe read from past the end of mips_dbx_regno:
+   from the variables MSVC's linker put after it, the same in both.
+   Return what they found there for pseudo REGNO, from the same variables
+   here.  The words after mips_dbx_regno are, from the first:
+   dslots_jump_filled, mips_load_reg4, mips_load_reg3, mips_load_reg2,
+   dslots_jump_total, dslots_number_nops, mips_abi_string, mips_abi,
+   mips_cpu, mips_align_jumps_string, three words nothing uses,
+   num_refs, dslots_load_total, mips_align_loops,
+   mips_align_loops_string, set_noreorder, mips_entry, mips16,
+   mips_max_skip_loops_string, mips_isa, mips_align_funcs_string,
+   zero_frame_info, mips_cpu_string and mips_isa_string.  A pointer
+   into the heap or the command line, whose value no other program can
+   have, gives 0, as do the words past these.  */
+
+int
+mips_dbx_regno_past_end (regno)
+     int regno;
+{
+  switch (regno - FIRST_PSEUDO_REGISTER)
+    {
+    case 0: return dslots_jump_filled;
+    case 4: return dslots_jump_total;
+    case 5: return dslots_number_nops;
+    case 7: return mips_abi;
+    case 8: return mips_cpu;
+    case 13: case 14: case 15:
+      return num_refs[regno - FIRST_PSEUDO_REGISTER - 13];
+    case 16: return dslots_load_total;
+    case 17: return mips_align_loops;
+    case 19: return set_noreorder;
+    case 20: return mips_entry;
+    case 21: return mips16;
+    case 23: return mips_isa;
+#ifdef MIPS_CPU_STRING_DEFAULT
+    case 41:
+      /* The default is a string in the image: at 0x5af29c in cc1.exe, at
+	 0x63029c in cc1plus.exe.  */
+      if (mips_cpu_string != 0
+	  && ! strcmp (mips_cpu_string, MIPS_CPU_STRING_DEFAULT))
+	return strcmp (lang_identify (), "cplusplus") ? 0x5af29c : 0x63029c;
+      return 0;
+#endif
+    default:
+      return 0;
+    }
+}

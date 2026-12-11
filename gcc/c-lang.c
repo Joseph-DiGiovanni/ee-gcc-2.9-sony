@@ -185,7 +185,11 @@ finish_file ()
 	expand_expr_stmt (build_function_call (TREE_VALUE (static_ctors),
 					       NULL_TREE));
 
+      /* Sony's Windows cc1 found FNNAME in the place of the DO_CLEANUP
+	 argument of the sibling call pass; see sibcall_cleanup.  */
+      sibcall_cleanup = 1;
       finish_function (0);
+      sibcall_cleanup = 0;
 
       assemble_constructor (IDENTIFIER_POINTER (fnname));
     }

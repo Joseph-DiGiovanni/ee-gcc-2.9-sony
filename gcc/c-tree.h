@@ -559,4 +559,7 @@ extern int doing_objc_thang;
 /* In c-decl.c */
 extern void finish_incomplete_decl PROTO((tree));
 
+/* In sibcall.c.  */
+extern int sibcall_cleanup;
+
 #endif /* not _C_TREE_H */

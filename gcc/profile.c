@@ -1638,6 +1638,7 @@ output_func_start_profiler ()
   rtx table_address;
   enum machine_mode mode = mode_for_size (LONG_TYPE_SIZE, MODE_INT, 0);
   int save_flag_inline_functions = flag_inline_functions;
+  int save_sibcall_cleanup;
 
   /* It's either already been output, or we don't need it because we're
      not doing profile-arcs. */
@@ -1688,7 +1689,10 @@ output_func_start_profiler ()
      flag_inline_functions.  */
   flag_inline_functions = 0;
 
+  save_sibcall_cleanup = sibcall_cleanup;
+  sibcall_cleanup = 1;
   rest_of_compilation (fndecl);
+  sibcall_cleanup = save_sibcall_cleanup;
 
   /* Reset flag_inline_functions to its original value.  */
   flag_inline_functions = save_flag_inline_functions;

@@ -8235,8 +8235,18 @@ expand_expr (exp, target, tmode, modifier)
       return const0_rtx;
 
     default:
-      return (*lang_expand_expr) (exp, original_target, tmode, modifier);
+      {
+	/* Sony's Windows cc1 found MODE in the place of the DO_CLEANUP
+	   argument of the sibling call pass; see sibcall_cleanup.  */
+	int save_sibcall_cleanup = sibcall_cleanup;
+
+	sibcall_cleanup = mode != VOIDmode;
+	temp = (*lang_expand_expr) (exp, original_target, tmode, modifier);
+	sibcall_cleanup = save_sibcall_cleanup;
+	return temp;
+      }
     }
+#line 8240
 
   /* Here to do an ordinary binary operator, generating an instruction
      from the optab already placed in `this_optab'.  */

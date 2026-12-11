@@ -1624,6 +1624,7 @@ extern rtx addr_side_effect_eval	PROTO ((rtx, int, int));
 /* CYGNUS LOCAL sibcall/law */
 /* In sibcall.c */
 extern void optimize_sibling_and_tail_recursive_calls PROTO ((void));
+extern int sibcall_cleanup;
 extern void reemit_block_notes_from_seq PROTO ((rtx, rtx));
 void reemit_block_notes_from_sequence	PROTO ((rtx, rtx));
 /* END CYGNUS LOCAL */

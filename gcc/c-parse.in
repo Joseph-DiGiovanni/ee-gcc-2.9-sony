@@ -351,7 +351,7 @@ fndef:
 	  old_style_parm_decls
 		{ store_parm_decls (); }
 	  compstmt_or_error
-		{ finish_function (0); 
+		{ sibcall_cleanup = $1 != NULL_TREE; finish_function (0);
 		  current_declspecs = TREE_VALUE (declspec_stack);
 		  prefix_attributes = TREE_PURPOSE (declspec_stack);
 		  declspec_stack = TREE_CHAIN (declspec_stack);
@@ -369,7 +369,7 @@ fndef:
 	  old_style_parm_decls
 		{ store_parm_decls (); }
 	  compstmt_or_error
-		{ finish_function (0); 
+		{ sibcall_cleanup = $1 != NULL_TREE; finish_function (0);
 		  current_declspecs = TREE_VALUE (declspec_stack);
 		  prefix_attributes = TREE_PURPOSE (declspec_stack);
 		  declspec_stack = TREE_CHAIN (declspec_stack);
@@ -387,7 +387,7 @@ fndef:
 	  old_style_parm_decls
 		{ store_parm_decls (); }
 	  compstmt_or_error
-		{ finish_function (0); 
+		{ sibcall_cleanup = $1 != 0; finish_function (0);
 		  current_declspecs = TREE_VALUE (declspec_stack);
 		  prefix_attributes = TREE_PURPOSE (declspec_stack);
 		  declspec_stack = TREE_CHAIN (declspec_stack);
@@ -1331,7 +1331,7 @@ nested_function:
    There followed a repeated execution of that same rule,
    which called YYERROR1 again, and so on.  */
 	  compstmt
-		{ finish_function (1);
+		{ sibcall_cleanup = $1 != NULL_TREE; finish_function (1);
 		  pop_c_function_context (); }
 	;
 
@@ -1354,7 +1354,7 @@ notype_nested_function:
    There followed a repeated execution of that same rule,
    which called YYERROR1 again, and so on.  */
 	  compstmt
-		{ finish_function (1);
+		{ sibcall_cleanup = $1 != NULL_TREE; finish_function (1);
 		  pop_c_function_context (); }
 	;
 

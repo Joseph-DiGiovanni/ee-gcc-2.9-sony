@@ -2628,7 +2628,15 @@ find_and_verify_loops (f)
 	    break;
 
 	  case NOTE_INSN_LOOP_CONT:
-	    loop_number_loop_cont[current_loop] = insn;
+	    /* Sony's build stored a LOOP_CONT note outside any loop at
+	       loop_number_loop_cont[-1]: there the alloca blocks lie packed
+	       below each other, so that is the last element of
+	       loop_number_cont_dominator.  */
+	    if (current_loop >= 0)
+	      loop_number_loop_cont[current_loop] = insn;
+	    else
+	      loop_number_cont_dominator[max_loop_num - 1] = insn;
+#line 2632
 	    break;
 	  case NOTE_INSN_LOOP_END:
 	    if (current_loop == -1)

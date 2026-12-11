@@ -28,6 +28,7 @@ Boston, MA 02111-1307, USA.  */
 #include "insn-config.h"
 #include "recog.h"
 #include "basic-block.h"
+#include "output.h"
 
 /* Temporary until we have stack slot life analysis to determine if any
    stack slots are live at potential sibling or tail recursion call sites.  */
@@ -317,6 +318,18 @@ purge_reg_equiv_notes ()
 
    Replace the CALL_PLACEHOLDER with an appropriate insn chain.  */
 
+/* The DO_CLEANUP argument find_basic_blocks gets below, which the call
+   left out.  Sony's Windows cc1 read it from the stack, where it found
+   the EDI register of the innermost caller that uses EDI (the C++ front
+   end does not): 0 in compile_file, which calls the C++ parser; $1 of
+   the rule that finishes the function in the C parser; FNNAME in the
+   constructor function of the C finish_file; nonzero in
+   output_inline_function and the profiler; the mode of the expression
+   in expand_expr calling lang_expand_expr.  Those set it before their
+   calls.  */
+
+int sibcall_cleanup;
+
 void
 optimize_sibling_and_tail_recursive_calls ()
 {
@@ -343,7 +356,7 @@ optimize_sibling_and_tail_recursive_calls ()
 
   /* We need cfg information to determine which blocks are succeeded
      only by the epilogue.  */
-  find_basic_blocks (insns, max_reg_num (), 0);
+  find_basic_blocks (insns, max_reg_num (), 0, sibcall_cleanup);
 
   /* If there are no basic blocks, then there is nothing to do.  */
   if (n_basic_blocks == 0)
