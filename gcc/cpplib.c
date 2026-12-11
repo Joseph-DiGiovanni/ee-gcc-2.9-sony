@@ -4453,7 +4453,15 @@ cpp_get_token (pfile)
 	  c2 = PEEKC ();
 	  if ((c2 == '\'' || c2 == '\"') && !CPP_TRADITIONAL (pfile))
 	    {
+	      /* The string scanner counts the newlines written since
+		 OLD_WRITTEN, which nothing set on this path: in Sony's build
+		 it held a value left on the stack, here it could make
+		 count_newlines run off the token buffer.  */
+	      cpp_buf_line_and_col (cpp_file_buffer (pfile),
+				    &start_line, &start_column);
+	      old_written = CPP_WRITTEN (pfile);
 	      CPP_PUTC (pfile, c);
+#line 4457
 	      c = GETC ();
 	      goto string;
 	    }

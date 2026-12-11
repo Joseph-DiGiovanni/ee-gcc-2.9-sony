@@ -1,5 +1,10 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* cpplib.c (cpp_get_token): Set START_LINE, START_COLUMN and
+	OLD_WRITTEN for a wide character or string constant too.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* sibcall.c: Include output.h.
 	(optimize_sibling_and_tail_recursive_calls): Pass DO_CLEANUP to
 	find_basic_blocks.
