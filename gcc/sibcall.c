@@ -28,6 +28,7 @@ Boston, MA 02111-1307, USA.  */
 #include "insn-config.h"
 #include "recog.h"
 #include "basic-block.h"
+#include "output.h"
 
 /* Temporary until we have stack slot life analysis to determine if any
    stack slots are live at potential sibling or tail recursion call sites.  */
@@ -343,7 +344,7 @@ optimize_sibling_and_tail_recursive_calls ()
 
   /* We need cfg information to determine which blocks are succeeded
      only by the epilogue.  */
-  find_basic_blocks (insns, max_reg_num (), 0);
+  find_basic_blocks (insns, max_reg_num (), 0, 1);
 
   /* If there are no basic blocks, then there is nothing to do.  */
   if (n_basic_blocks == 0)

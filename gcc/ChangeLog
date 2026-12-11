@@ -1,5 +1,21 @@
 2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* sibcall.c: Include output.h.
+	(optimize_sibling_and_tail_recursive_calls): Pass DO_CLEANUP to
+	find_basic_blocks.
+	* loop.c (find_and_verify_loops): Store a LOOP_CONT note outside
+	any loop where Sony's build did, not before loop_number_loop_cont.
+	* jump.c (delete_barrier_successors): Look at SET_SRC and SET_DEST
+	of a SET only.
+	* except.c: Include <signal.h>.
+	(remove_handler): Also compare the label number.
+	(get_first_handler): Die of SIGSEGV for a region not in the table.
+	* config/mips/mips.c (mips_dbx_regno_past_end): New.
+	* config/mips/mips.h (mips_dbx_regno_past_end): Declare.
+	(DBX_REGISTER_NUMBER): Use it for a pseudo register.
+
+2026-12-10  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* integrate.c (expand_inline_function): Load the DECL_RTL of
 	DECL_RESULT before testing for a void function.
 

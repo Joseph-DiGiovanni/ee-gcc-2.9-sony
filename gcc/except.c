@@ -392,6 +392,8 @@ Boston, MA 02111-1307, USA.  */
 #include "defaults.h"
 #include "eh-common.h"
 #include "system.h"
+#include <signal.h>
+#line 395
 #include "rtl.h"
 #include "tree.h"
 #include "flags.h"
@@ -836,7 +838,13 @@ void remove_handler (removing_label)
       last = NULL;
       handler = function_eh_regions[x].handlers;
       for ( ; handler; last = handler, handler = handler->next)
-        if (handler->handler_label == removing_label)
+	/* The handlers of the functions compiled before stay in the table,
+	   and their labels have been freed: a label of this function can lie
+	   where one of theirs did.  Compare the number too, so that only this
+	   label's handler goes, whatever the host's heap.  */
+        if (handler->handler_label == removing_label
+	    && handler->handler_number == CODE_LABEL_NUMBER (removing_label))
+#line 840
           {
             if (last)
               {
@@ -951,7 +959,18 @@ struct handler_info *
 get_first_handler (region)
      int region;
 {
-  return function_eh_regions[find_func_region (region)].handlers;
+  int r = find_func_region (region);
+
+  /* For a region not in the table this read function_eh_regions[-1]:
+     in Sony's build the malloc chunk header, and following it the
+     compiler died of SIGSEGV.  Die so here too.  */
+  if (r < 0)
+    {
+      raise (SIGSEGV);
+      abort ();
+    }
+  return function_eh_regions[r].handlers;
+#line 955
 }
 
 /* Clean out the function_eh_region table and free all memory */

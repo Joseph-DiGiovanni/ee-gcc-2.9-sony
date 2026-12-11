@@ -9347,3 +9347,52 @@ mips_expand_call_value (operands, sibcall)
 							 GP_REG_FIRST + 31)));
 }
 /* END CYGNUS LOCAL */
+
+/* The stabs of an object of variable size addressed through a pseudo
+   register give DBX_REGISTER_NUMBER of the pseudo, which Sony's cc1 and
+   cc1plus read from past the end of mips_dbx_regno: from the variables
+   their linker put after it, the same in both.  Return what they found
+   there for pseudo REGNO, from the same variables here.  The words after
+   mips_dbx_regno are, from the first: dfhigh, branch_type,
+   mips_print_operand_punct, sfhigh, dslots_load_filled, mips_cpu,
+   mips_load_reg, dslots_number_nops, set_volatile, mips_max_skip_loops,
+   asm_out_text_file, mips_align_loops, dslots_jump_filled,
+   mips16_hard_float, mips_load_reg2 and mips_isa_string.  A pointer into
+   the heap or the command line, whose value no other program can have,
+   gives 0, as do the words past these.  */
+
+int
+mips_dbx_regno_past_end (regno)
+     int regno;
+{
+  int word = regno - FIRST_PSEUDO_REGISTER;
+  int value;
+
+  if (word == 0 || word == 1)
+    memcpy (&value, (char *) &dfhigh + 4 * word, 4);
+  else if (word == 2)
+    value = branch_type;
+  else if (word >= 3 && word < 3 + 256 / 4)
+    memcpy (&value, mips_print_operand_punct + 4 * (word - 3), 4);
+  else if (word == 67 || word == 68)
+    memcpy (&value, (char *) &sfhigh + 4 * (word - 67), 4);
+  else if (word == 69)
+    value = dslots_load_filled;
+  else if (word == 70)
+    value = mips_cpu;
+  else if (word == 72)
+    value = dslots_number_nops;
+  else if (word == 73)
+    value = set_volatile;
+  else if (word == 74)
+    value = mips_max_skip_loops;
+  else if (word == 76)
+    value = mips_align_loops;
+  else if (word == 77)
+    value = dslots_jump_filled;
+  else if (word == 78)
+    value = mips16_hard_float;
+  else
+    value = 0;
+  return value;
+}

@@ -210,6 +210,7 @@ extern int		mips_can_use_return_insn ();
 extern int		mips_const_double_ok ();
 extern void		mips_count_memory_refs ();
 extern HOST_WIDE_INT	mips_debugger_offset ();
+extern int		mips_dbx_regno_past_end ();
 extern void		mips_declare_object ();
 extern int		mips_epilogue_delay_slots ();
 extern void		mips_expand_epilogue ();
@@ -1132,7 +1133,9 @@ while (0)
 #define DBX_CONTIN_LENGTH 1500
 
 /* How to renumber registers for dbx and gdb. */
-#define DBX_REGISTER_NUMBER(REGNO) mips_dbx_regno[ (REGNO) ]
+#define DBX_REGISTER_NUMBER(REGNO) \
+  ((REGNO) < FIRST_PSEUDO_REGISTER ? mips_dbx_regno[ (REGNO) ] \
+   : mips_dbx_regno_past_end (REGNO))
 
 /* The mapping from gcc register number to DWARF 2 CFA column number.
    This mapping does not allow for tracking register 0, since SGI's broken
