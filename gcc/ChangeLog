@@ -1,5 +1,10 @@
 2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
 
+	* config/mips/mips.c (msvcrt_format_g): New function.
+	(mips_output_double, mips_output_float): Use it for the comment.
+
+2026-12-11  Joseph DiGiovanni  <good.yard7176@jdigi.net>
+
 	* config/mips/abi64.h (SETUP_INCOMING_VARARGS): Do not save the
 	floating point argument registers for the R5900.
 	* jump.c (jump_optimize_1): Once set, leave CAN_REACH_END set.  When

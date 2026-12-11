@@ -5678,6 +5678,99 @@ mips_declare_object (stream, name, init_string, final_string, size)
     }
 }
 
+/* Format VALUE as "%.<PREC>g" would with the msvcrt printf of Sony's
+   Windows build, whose own output this compiler reproduces.  msvcrt
+   converts a double to 17 significant digits and rounds those, half up,
+   to the precision; it writes three exponent digits, 0 for -0.0, and
+   1.#INF, 1.#QNAN, 1.#SNAN or -1.#IND (a negative quiet NaN with an
+   empty payload) for the values that are not numbers.  The result is in
+   a static buffer.  */
+
+static char *
+msvcrt_format_g (prec, value)
+     int prec;
+     double value;
+{
+  static char result[64];
+  char conv[32], digits[24];
+  char *out = result;
+  union { double d; unsigned long half[2]; } bits;
+  unsigned long long mantissa, scale;
+  int ndigits, exponent, i;
+
+  bits.d = value;
+  if (value != value)
+    {
+      unsigned long high = bits.half[1];
+      int quiet = (high >> 19) & 1;
+
+      if ((high & 0x80000000) && quiet
+	  && (high & 0x7ffff) == 0 && bits.half[0] == 0)
+	return strcpy (result, "-1.#IND");
+      sprintf (result, "%s1.#%s", (high & 0x80000000) ? "-" : "",
+	       quiet ? "QNAN" : "SNAN");
+      return result;
+    }
+  if (value - value != 0)
+    return strcpy (result, value < 0 ? "-1.#INF" : "1.#INF");
+
+  if (value == 0)
+    value = 0;
+  else if (value < 0)
+    {
+      *out++ = '-';
+      value = -value;
+    }
+
+  /* The 17 digits as one integer, and the decimal exponent.  */
+  sprintf (conv, "%.16e", value);
+  mantissa = conv[0] - '0';
+  for (i = 2; i < 18; i++)
+    mantissa = mantissa * 10 + (conv[i] - '0');
+  exponent = atoi (conv + 19);
+
+  ndigits = prec < 17 ? prec : 17;
+  for (scale = 1, i = ndigits; i < 17; i++)
+    scale *= 10;
+  if (scale > 1)
+    {
+      mantissa = (mantissa + scale / 2) / scale;
+      for (scale = 1, i = 0; i < ndigits; i++)
+	scale *= 10;
+      if (mantissa == scale)
+	{
+	  mantissa /= 10;
+	  exponent++;
+	}
+    }
+  sprintf (digits, "%0*llu", ndigits, mantissa);
+  while (ndigits > 1 && digits[ndigits - 1] == '0')
+    digits[--ndigits] = 0;
+  if (mantissa == 0)
+    exponent = 0;
+
+  if (exponent < -4 || exponent >= prec)
+    sprintf (out, "%c%s%se%c%03d", digits[0], ndigits > 1 ? "." : "",
+	     digits + 1, exponent < 0 ? '-' : '+',
+	     exponent < 0 ? -exponent : exponent);
+  else if (exponent < 0)
+    {
+      *out++ = '0', *out++ = '.';
+      for (i = exponent + 1; i < 0; i++)
+	*out++ = '0';
+      strcpy (out, digits);
+    }
+  else
+    {
+      for (i = 0; i <= exponent; i++)
+	*out++ = i < ndigits ? digits[i] : '0';
+      sprintf (out, "%s%s", ndigits > exponent + 1 ? "." : "",
+	       ndigits > exponent + 1 ? digits + exponent + 1 : "");
+    }
+  return result;
+}
+
+#line 5681
 /* Output a double precision value to the assembler.  If both the
    host and target are IEEE, emit the values in hex.  */
 
@@ -5690,8 +5783,8 @@ mips_output_double (stream, value)
   long value_long[2];
   REAL_VALUE_TO_TARGET_DOUBLE (value, value_long);
 
-  fprintf (stream, "\t.word\t0x%08lx\t\t# %.20g\n\t.word\t0x%08lx\n",
-	   value_long[0], value, value_long[1]);
+  fprintf (stream, "\t.word\t0x%08lx\t\t# %s\n\t.word\t0x%08lx\n",
+	   value_long[0], msvcrt_format_g (20, value), value_long[1]);
 #else
   fprintf (stream, "\t.double\t%.20g\n", value);
 #endif
@@ -5709,7 +5802,9 @@ mips_output_float (stream, value)
   long value_long;
   REAL_VALUE_TO_TARGET_SINGLE (value, value_long);
 
-  fprintf (stream, "\t.word\t0x%08lx\t\t# %.12g (float)\n", value_long, value);
+  fprintf (stream, "\t.word\t0x%08lx\t\t# %s (float)\n", value_long,
+	   msvcrt_format_g (12, value));
+#line 5713
 #else
   fprintf (stream, "\t.float\t%.12g\n", value);
 #endif
